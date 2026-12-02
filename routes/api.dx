@@ -3,10 +3,14 @@ import "savy/cache/rateLimiter"
 import "@/app/http/controllers/userController" as "UserController"
 import "@/app/http/controllers/profileController" as "ProfileController"
 import "@/app/http/controllers/postController" as "PostController"
+import "@/app/http/controllers/authController" as "AuthController"
 import "@/app/http/middleware/auth"
 import "@/app/guards/token"
 
 fn register(): void {
+    route.post("/api/login", AuthController.login)
+    route.post("/api/logout", AuthController.logout)
+
     route.group("/api", [rateLimiter.throttle(60, 60), auth.check], fn(): void {
         route.get("/users", UserController.index)
         route.get("/users/:id", UserController.show)
@@ -17,4 +21,5 @@ fn register(): void {
     let me = route.guard(token.user).prefix("/account")
     me.get("/me", ProfileController.show)
     me.get("/settings", ProfileController.settings)
+    me.get("/tokens", AuthController.tokens)
 }

@@ -1,0 +1,6 @@
+// What signing in takes.
+struct Login {
+    email: string `validate:"required|email"`
+    password: string `validate:"required"`
+    deviceName: string `validate:"required|max:100"`
+}

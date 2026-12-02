@@ -1,0 +1,53 @@
+import "http"
+import "savy/auth/warden"
+import "savy/hashing/hash"
+import "savy/http/response"
+import "savy/validation/validator"
+import "savy/database/db" as "DB"
+import "@/app/http/requests/login"
+import "@/app/models/user" as "User"
+
+// The row signing in reads: the password hash, which User leaves out so it
+// never reaches a response.
+struct Credentials {
+    id: long
+    password: string
+}
+
+// login trades an email and password for a token, as Sanctum's mobile
+// authentication does: POST /api/login { email, password, deviceName }.
+fn login(req: http.HttpRequest): http.HttpResponse throws Exception {
+    let input = validator.validate(req, login.Login {})
+    if (input.failed()) {
+        return input.response()
+    }
+
+    let found: Credentials? = DB.table("users", Credentials {}).where("email", "=", input.data.email).first()
+    if (found == null || !hash.check(input.data.password, found.password)) {
+        return response.send(
+            422,
+            {
+                message: "These credentials do not match our records.",
+                errors: { email: ["These credentials do not match our records."] }
+            }
+        )
+    }
+
+    let issued: warden.NewToken = warden.createToken(found.id, input.data.deviceName)
+    return response.created({ token: issued.plainText })
+}
+
+// logout revokes the token the request was made with.
+fn logout(req: http.HttpRequest): http.HttpResponse throws Exception {
+    let t: warden.Token? = warden.token(req)
+    if (t != null) {
+        warden.revoke(t.id)
+    }
+
+    return response.noContent()
+}
+
+// tokens lists the signed-in user's tokens, as a settings page shows them.
+fn tokens(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
+    return response.ok(warden.tokens(me.id))
+}

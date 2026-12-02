@@ -6,5 +6,6 @@ require (
     github.com/ensamuel7/savy v0.0.0 as savy
     github.com/ensamuel7/dex-modules/dexqu v0.2.0
     github.com/ensamuel7/dex-modules/livething v0.2.0
+    github.com/ensamuel7/dex-modules/redis v0.1.0
 )
 replace github.com/ensamuel7/savy => ../Savy

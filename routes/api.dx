@@ -1,4 +1,5 @@
 import "savy/routing/route"
+import "savy/cache/rateLimiter"
 import "@/app/http/controllers/userController" as "UserController"
 import "@/app/http/controllers/profileController" as "ProfileController"
 import "@/app/http/controllers/postController" as "PostController"
@@ -6,7 +7,7 @@ import "@/app/http/middleware/auth"
 import "@/app/guards/token"
 
 fn register(): void {
-    route.group("/api", [auth.check], fn(): void {
+    route.group("/api", [rateLimiter.throttle(60, 60), auth.check], fn(): void {
         route.get("/users", UserController.index)
         route.get("/users/:id", UserController.show)
         route.post("/users", UserController.store)

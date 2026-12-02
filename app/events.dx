@@ -1,0 +1,9 @@
+import "savy/events/event"
+import "@/app/listeners/logRegistration"
+
+// register names what listens to the app's events, as Laravel's listeners.
+// A queued listener is a job, run by a queue worker.
+fn register(): void {
+    event.listen("user.registered", logRegistration.handle)
+    event.listenQueued("user.registered", "send-welcome-email")
+}

@@ -8,6 +8,7 @@ import "@/routes/api"
 import "@/routes/console"
 import "@/routes/channels"
 import "@/app/jobs/jobs"
+import "@/app/events"
 import "@/database/migrations"
 import "@/database/seeders/databaseSeeder"
 
@@ -18,6 +19,7 @@ fn create(): app.Application {
         .withMigrations([migrations.register])
         .withSeeders([databaseSeeder.run])
         .withJobs([jobs.register])
+        .withEvents([events.register])
         .withSchedule([console.register])
         .withBroadcasting([channels.register])
 

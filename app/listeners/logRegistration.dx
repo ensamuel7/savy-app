@@ -1,0 +1,7 @@
+import "fmt"
+import "json"
+
+// handle notes a registration as it happens, before the response is sent.
+fn handle(data: json.Value): void {
+    fmt.println("  Registered user " + data["userId"].asLong())
+}

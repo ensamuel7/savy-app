@@ -3,7 +3,7 @@ import "str"
 import "savy/http/response"
 import "savy/http/resource"
 import "savy/validation/validator"
-import "savy/queue/queue"
+import "savy/events/event"
 import "@/app/http/requests/storeUser"
 import "@/app/http/resources/userResource" as "UserResource"
 import "@/app/models/user" as "User"
@@ -32,7 +32,7 @@ fn store(req: http.HttpRequest): http.HttpResponse throws Exception {
 
     let created: User? = User.query().create({ name: input.data.name, email: input.data.email })
     if (created != null) {
-        queue.dispatch("send-welcome-email", { userId: created.id })
+        event.dispatch("user.registered", { userId: created.id })
     }
 
     return response.created(created)

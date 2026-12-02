@@ -18,16 +18,17 @@ struct User {
 }
 
 fn query(): builder.Query<User> {
-    return DB.table("users", User {}).relations(relations)
+    return DB.table("users", User {}).relations(load)
 }
 
 fn find(id: long): User? throws Exception {
     return query().find(id)
 }
 
-// The relationships with() names. Each is loaded for all the users
-// at once, with one query, so there is no query per user.
-fn relations(users: User[], name: string): User[] throws Exception {
+// load loads a relationship into users already read, as Laravel's
+// $users->load("posts"): User.load(users, "posts"). It is also what with()
+// calls. Each is one query for all the users, never one per user.
+fn load(users: User[], name: string): void throws Exception {
     switch (name) {
         case "posts": {
             // A user has many posts, newest first.
@@ -47,6 +48,4 @@ fn relations(users: User[], name: string): User[] throws Exception {
             throw relation.undefined(name, "User")
         }
     }
-
-    return users
 }

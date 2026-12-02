@@ -13,10 +13,11 @@ struct Post {
 }
 
 fn query(): builder.Query<Post> {
-    return DB.table("posts", Post {}).relations(relations)
+    return DB.table("posts", Post {}).relations(load)
 }
 
-fn relations(posts: Post[], name: string): Post[] throws Exception {
+// load loads a relationship into posts already read: Post.load(posts, "author").
+fn load(posts: Post[], name: string): void throws Exception {
     switch (name) {
         case "author": {
             // A post belongs to its author, by user_id.
@@ -29,6 +30,4 @@ fn relations(posts: Post[], name: string): Post[] throws Exception {
             throw relation.undefined(name, "Post")
         }
     }
-
-    return posts
 }

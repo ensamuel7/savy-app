@@ -1,22 +1,19 @@
 import "http"
 import "str"
 import "savy/http/response"
-import "savy/database/relation"
 import "savy/validation/validator"
 import "savy/queue/queue"
 import "@/app/http/requests/storeUser"
 import "@/app/http/resources/userResource"
 import "@/app/models/user" as "User"
-import "@/app/models/post" as "Post"
-import "@/app/models/role" as "Role"
 
 struct UserController {
     // index lists the users with their posts and roles: three queries
     // however many users there are.
     fn index(req: http.HttpRequest): http.HttpResponse throws Exception {
         let users: User[] = User.query().orderBy("name").get()
-        let posts = relation.hasMany(users, Post.query().latest(), "user_id")
-        let roles = relation.belongsToMany(users, Role.query(), "role_user", "user_id", "role_id")
+        let posts = User.posts(users)
+        let roles = User.roles(users)
 
         let out: userResource.UserResource[] = []
         foreach (users as u) {

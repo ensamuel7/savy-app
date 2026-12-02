@@ -1,5 +1,8 @@
 import "savy/database/db" as "DB"
 import "savy/database/query" as "builder"
+import "savy/database/relation"
+import "@/app/models/post" as "Post"
+import "@/app/models/role" as "Role"
 
 // The columns read back are the fields, so api_token, which no field names,
 // never leaves the database in a response.
@@ -20,4 +23,15 @@ fn find(id: long): User? throws Exception {
     // to this module's own find.
     let q: builder.Query<User> = query()
     return q.find(id)
+}
+
+// A user has many posts, newest first. Loaded for a list of users with one
+// query: posts(users).of(user.id).
+fn posts(users: User[]): relation.Many<Post> throws Exception {
+    return relation.hasMany(users, Post.query().latest(), "user_id")
+}
+
+// A user belongs to many roles, through role_user.
+fn roles(users: User[]): relation.Many<Role> throws Exception {
+    return relation.belongsToMany(users, Role.query(), "role_user", "user_id", "role_id")
 }

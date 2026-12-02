@@ -1,0 +1,19 @@
+import "savy/routing/route"
+import "@/app/http/controllers/userController"
+import "@/app/http/controllers/profileController"
+import "@/app/http/middleware/auth"
+import "@/app/guards/token"
+
+fn register(): void {
+    let users: userController.UserController = userController.UserController {}
+
+    route.group("/api", [auth.check], fn(): void {
+        route.get("/users", users.index)
+        route.get("/users/:id", users.show)
+        route.post("/users", users.store)
+    })
+
+    let me = route.guard(token.user).prefix("/account")
+    me.get("/me", profileController.show)
+    me.get("/settings", profileController.settings)
+}

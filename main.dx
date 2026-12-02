@@ -1,0 +1,5 @@
+import "@/bootstrap/app"
+
+fn main(): void {
+    app.create().run()
+}

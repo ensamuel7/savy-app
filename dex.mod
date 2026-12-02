@@ -1,0 +1,9 @@
+module github.com/ensamuel7/savy-app
+
+dex 0.9.47
+
+require (
+    github.com/ensamuel7/savy v0.0.0 as savy
+    github.com/ensamuel7/dex-modules/dexqu v0.2.0
+)
+replace github.com/ensamuel7/savy => ../Savy

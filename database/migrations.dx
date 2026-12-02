@@ -1,0 +1,8 @@
+import "savy/database/migration"
+import "@/database/migrations/2026_12_02_000000_create_users_table" as "createUsersTable"
+
+// register lists the migrations, oldest first. A new migration file is added
+// here under its file's name.
+fn register(): void {
+    migration.add("2026_12_02_000000_create_users_table", createUsersTable.up, createUsersTable.down)
+}

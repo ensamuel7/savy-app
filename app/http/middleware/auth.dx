@@ -1,0 +1,12 @@
+import "http"
+import "savy/routing/route"
+import "savy/http/response"
+import "@/app/guards/token"
+
+fn check(req: http.HttpRequest, next: route.Handler): http.HttpResponse throws Exception {
+    if (token.user(req) == null) {
+        return response.unauthorized()
+    }
+
+    return next(req)
+}

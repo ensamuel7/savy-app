@@ -1,0 +1,30 @@
+import "http"
+import "json"
+import "str"
+import "savy/http/response"
+import "@/app/models/user" as "User"
+
+struct UserController {
+    fn index(req: http.HttpRequest): http.HttpResponse throws Exception {
+        return response.ok(User.query().orderBy("name").get())
+    }
+
+    fn show(req: http.HttpRequest): http.HttpResponse throws Exception {
+        let found: User? = User.find(str.toLong(req.params.get("id")))
+        if (found == null) {
+            return response.notFound()
+        }
+
+        return response.ok(found)
+    }
+
+    fn store(req: http.HttpRequest): http.HttpResponse throws Exception {
+        let body: json.Value = json.decode(req.body)
+        if (body["name"].asString().isEmpty() || body["email"].asString().isEmpty()) {
+            return response.badRequest("Name and email are required")
+        }
+
+        let created: User? = User.query().create({ name: body["name"].asString(), email: body["email"].asString() })
+        return response.created(created)
+    }
+}

@@ -1,0 +1,11 @@
+import "http"
+import "savy/http/response"
+import "@/app/models/user" as "User"
+
+fn show(req: http.HttpRequest, me: User): http.HttpResponse {
+    return response.ok(me)
+}
+
+fn settings(req: http.HttpRequest, me: User): http.HttpResponse {
+    return response.ok({ userId: me.id, theme: "dark" })
+}

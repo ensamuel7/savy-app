@@ -1,0 +1,18 @@
+import "http"
+import "@/app/models/user" as "User"
+
+// user is the user whose api_token the request carries as a bearer token, or
+// null, as Laravel's token guard answers.
+fn user(req: http.HttpRequest): User? throws Exception {
+    let header: string = req.headers.get("authorization")
+    if (!header.startsWith("Bearer ")) {
+        return null
+    }
+
+    let token: string = header.substring(7, header.len())
+    if (token.isEmpty()) {
+        return null
+    }
+
+    return User.query().where("api_token", "=", token).first()
+}

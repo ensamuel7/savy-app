@@ -1,0 +1,23 @@
+import "savy/database/db" as "DB"
+import "savy/database/query" as "builder"
+
+// The columns read back are the fields, so api_token, which no field names,
+// never leaves the database in a response.
+struct User {
+    id: long
+    name: string
+    email: string
+    isAdmin: bool
+    createdAt: string
+}
+
+fn query(): builder.Query<User> {
+    return DB.table("users", User {})
+}
+
+fn find(id: long): User? throws Exception {
+    // Through a local: a method called find on a call's result would resolve
+    // to this module's own find.
+    let q: builder.Query<User> = query()
+    return q.find(id)
+}

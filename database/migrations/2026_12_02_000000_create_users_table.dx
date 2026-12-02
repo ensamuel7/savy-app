@@ -1,0 +1,16 @@
+import "savy/database/schema"
+
+fn up(): void {
+    schema.create("users", fn(table: &schema.Blueprint): void {
+        table.id()
+        table.string("name")
+        table.string("email").unique()
+        table.string("api_token", 80).unique().nullable()
+        table.boolean("is_admin").default("0")
+        table.timestamps()
+    })
+}
+
+fn down(): void {
+    schema.dropIfExists("users")
+}

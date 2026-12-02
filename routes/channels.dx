@@ -1,0 +1,26 @@
+import "http"
+import "json"
+import "savy/broadcasting/broadcast"
+import "@/app/guards/token"
+import "@/app/models/user" as "User"
+
+// Who may join which channels, as Laravel's routes/channels.php. A channel
+// named private-* or presence-* is joined only when its authorizer here says
+// so; any other is public.
+fn register(): void {
+    // A user's own channel: private-users.<id>.
+    broadcast.channel("users.{id}", fn(req: http.HttpRequest, params: string[]): bool {
+        let me: User? = token.user(req)
+        return me != null && "${me.id}" == params[0]
+    })
+
+    // Who is online: presence-online, with each member's name.
+    broadcast.presence("online", fn(req: http.HttpRequest, params: string[]): json.Value {
+        let me: User? = token.user(req)
+        if (me == null) {
+            return broadcast.refuse()
+        }
+
+        return { id: me.id, info: { name: me.name } }
+    })
+}

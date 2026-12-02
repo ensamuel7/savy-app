@@ -18,35 +18,16 @@ struct User {
 }
 
 fn query(): builder.Query<User> {
-    return DB.table("users", User {}).relations(load)
+    return DB.table("users", User {}).relations(relations)
 }
 
 fn find(id: long): User? throws Exception {
     return query().find(id)
 }
 
-// load loads a relationship into users already read, as Laravel's
-// $users->load("posts"): User.load(users, "posts"). It is also what with()
-// calls, with the constraint withConstraint() was given, which narrows the
-// related query. Each is one query for all the users, never one per user.
-fn load(users: User[], name: string, c: builder.Constraint = builder.constraint()): void throws Exception {
-    switch (name) {
-        case "posts": {
-            // A user has many posts, newest first.
-            let posts = relation.hasMany(users, Post.query().latest().constrained(c), "user_id")
-            for (let i: int = 0; i < users.len(); i++) {
-                users[i].posts = posts.of(users[i].id)
-            }
-        }
-        case "roles": {
-            // A user belongs to many roles, through role_user.
-            let roles = relation.belongsToMany(users, Role.query().constrained(c), "role_user", "user_id", "role_id")
-            for (let i: int = 0; i < users.len(); i++) {
-                users[i].roles = roles.of(users[i].id)
-            }
-        }
-        default: {
-            throw relation.undefined(name, "User")
-        }
-    }
+// relations defines a user's relationships, as Laravel's relationship
+// methods: with(["posts", "roles"]) loads them, one query each.
+fn relations(r: builder.Relations<User>): void throws Exception {
+    relation.hasMany(r, "posts", Post.query().latest())
+    relation.belongsToMany(r, "roles", Role.query())
 }

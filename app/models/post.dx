@@ -17,11 +17,11 @@ fn query(): builder.Query<Post> {
 }
 
 // load loads a relationship into posts already read: Post.load(posts, "author").
-fn load(posts: Post[], name: string): void throws Exception {
+fn load(posts: Post[], name: string, c: builder.Constraint = builder.constraint()): void throws Exception {
     switch (name) {
         case "author": {
             // A post belongs to its author, by user_id.
-            let authors = relation.belongsTo(posts, User.query(), "user_id")
+            let authors = relation.belongsTo(posts, User.query().constrained(c), "user_id")
             for (let i: int = 0; i < posts.len(); i++) {
                 posts[i].author = authors.of(posts[i].userId)
             }

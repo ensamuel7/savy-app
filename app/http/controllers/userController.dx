@@ -8,11 +8,11 @@ import "@/app/http/requests/storeUser"
 import "@/app/http/resources/userResource" as "UserResource"
 import "@/app/models/user" as "User"
 
-// index lists the users with their posts and roles: three queries
-// however many users there are.
+// index lists a page of users with their posts and roles: the count, the
+// page, and one query per relationship, however many users there are.
 fn index(req: http.HttpRequest): http.HttpResponse throws Exception {
-    let users: User[] = User.query().with(["posts", "roles"]).orderBy("name").get()
-    return response.ok(resource.collection(users, UserResource.make))
+    let users = User.query().with(["posts", "roles"]).orderBy("name").paginate(req, 15)
+    return response.ok(resource.paginated(users, UserResource.make))
 }
 
 fn show(req: http.HttpRequest): http.HttpResponse throws Exception {

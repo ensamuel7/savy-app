@@ -2,6 +2,7 @@ import "savy/foundation/app"
 import "@/config/app" as "appConfig"
 import "@/config/database"
 import "@/config/queue" as "queueConfig"
+import "@/config/cache" as "cacheConfig"
 import "@/routes/api"
 import "@/routes/console"
 import "@/app/jobs/jobs"
@@ -10,7 +11,7 @@ import "@/database/seeders/databaseSeeder"
 
 fn create(): app.Application {
     let builder: app.Builder = app.configure()
-        .withConfig([appConfig.load, database.load, queueConfig.load])
+        .withConfig([appConfig.load, database.load, queueConfig.load, cacheConfig.load])
         .withRouting([api.register])
         .withMigrations([migrations.register])
         .withSeeders([databaseSeeder.run])

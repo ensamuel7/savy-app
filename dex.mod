@@ -1,6 +1,6 @@
 module github.com/ensamuel7/savy-app
 
-dex 0.9.51
+dex 0.9.52
 
 require (
     github.com/ensamuel7/savy v0.0.0 as savy

@@ -1,0 +1,6 @@
+import "@/app/models/user" as "User"
+
+fn run(): void throws Exception {
+    User.query().create({ name: "Ada Lovelace", email: "ada@example.com", api_token: "secret", is_admin: true })
+    User.query().create({ name: "Grace Hopper", email: "grace@example.com", is_admin: false })
+}

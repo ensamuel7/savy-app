@@ -1,8 +1,13 @@
 import "@/app/models/user" as "User"
+import "@/app/models/post" as "Post"
 
 // A post as the API shows it, with its author.
 struct PostResource {
     id: long
     title: string
     author: User?
+}
+
+fn make(p: Post): PostResource {
+    return PostResource { id: p.id, title: p.title, author: p.author }
 }

@@ -1,3 +1,4 @@
+import "@/app/models/user" as "User"
 import "@/app/models/post" as "Post"
 import "@/app/models/role" as "Role"
 
@@ -8,4 +9,9 @@ struct UserResource {
     email: string
     posts: Post[]
     roles: Role[]
+}
+
+// make shapes one user, as Laravel's UserResource::make($user).
+fn make(u: User): UserResource {
+    return UserResource { id: u.id, name: u.name, email: u.email, posts: u.posts, roles: u.roles }
 }

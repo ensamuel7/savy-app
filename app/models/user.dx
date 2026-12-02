@@ -5,33 +5,48 @@ import "@/app/models/post" as "Post"
 import "@/app/models/role" as "Role"
 
 // The columns read back are the fields, so api_token, which no field names,
-// never leaves the database in a response.
+// never leaves the database in a response. A field tagged db:"-" is a
+// relationship, filled when with() names it.
 struct User {
     id: long
     name: string
     email: string
     isAdmin: bool
     createdAt: string
+    posts: Post[] `db:"-"`
+    roles: Role[] `db:"-"`
 }
 
 fn query(): builder.Query<User> {
-    return DB.table("users", User {})
+    return DB.table("users", User {}).relations(relations)
 }
 
 fn find(id: long): User? throws Exception {
-    // Through a local: a method called find on a call's result would resolve
-    // to this module's own find.
-    let q: builder.Query<User> = query()
-    return q.find(id)
+    return query().find(id)
 }
 
-// A user has many posts, newest first. Loaded for a list of users with one
-// query: posts(users).of(user.id).
-fn posts(users: User[]): relation.Many<Post> throws Exception {
-    return relation.hasMany(users, Post.query().latest(), "user_id")
-}
+// The relationships with() names. Each is loaded for all the users
+// at once, with one query, so there is no query per user.
+fn relations(users: User[], name: string): User[] throws Exception {
+    switch (name) {
+        case "posts": {
+            // A user has many posts, newest first.
+            let posts = relation.hasMany(users, Post.query().latest(), "user_id")
+            for (let i: int = 0; i < users.len(); i++) {
+                users[i].posts = posts.of(users[i].id)
+            }
+        }
+        case "roles": {
+            // A user belongs to many roles, through role_user.
+            let roles = relation.belongsToMany(users, Role.query(), "role_user", "user_id", "role_id")
+            for (let i: int = 0; i < users.len(); i++) {
+                users[i].roles = roles.of(users[i].id)
+            }
+        }
+        default: {
+            throw relation.undefined(name, "User")
+        }
+    }
 
-// A user belongs to many roles, through role_user.
-fn roles(users: User[]): relation.Many<Role> throws Exception {
-    return relation.belongsToMany(users, Role.query(), "role_user", "user_id", "role_id")
+    return users
 }

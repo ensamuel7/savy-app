@@ -1,0 +1,8 @@
+import "savy/database/db" as "DB"
+import "@/app/models/role" as "Role"
+
+fn run(): void throws Exception {
+    Role.query().insert({ name: "admin" })
+    Role.query().insert({ name: "author" })
+    DB.statement("INSERT INTO role_user (user_id, role_id) VALUES (1, 1), (1, 2), (2, 2)")
+}

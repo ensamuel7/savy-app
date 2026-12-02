@@ -4,7 +4,7 @@ import "@/config/database"
 import "@/config/queue" as "queueConfig"
 import "@/routes/api"
 import "@/routes/console"
-import "@/app/jobs"
+import "@/app/jobs/jobs"
 import "@/database/migrations"
 import "@/database/seeders/databaseSeeder"
 

@@ -1,21 +1,11 @@
-import "savy/database/db" as "DB"
-import "@/app/models/user" as "User"
-import "@/app/models/post" as "Post"
-import "@/app/models/role" as "Role"
+import "@/database/seeders/userSeeder"
+import "@/database/seeders/postSeeder"
+import "@/database/seeders/roleSeeder"
 
-fn run(): void {
-    User.query().create({ name: "Ada Lovelace", email: "ada@example.com", api_token: "secret", is_admin: true })
-    User.query().create({ name: "Grace Hopper", email: "grace@example.com", is_admin: false })
-
-    Post.query().create({
-        user_id: 1,
-        title: "Notes on the Analytical Engine",
-        body: "It might act upon other things besides number."
-    })
-    Post.query().create({ user_id: 1, title: "Note G", body: "A method for Bernoulli numbers." })
-    Post.query().create({ user_id: 2, title: "The first bug", body: "A moth, in relay 70." })
-
-    Role.query().insert({ name: "admin" })
-    Role.query().insert({ name: "author" })
-    DB.statement("INSERT INTO role_user (user_id, role_id) VALUES (1, 1), (1, 2), (2, 2)")
+// run seeds the database by calling the smaller seeders in order, as
+// Laravel's DatabaseSeeder calls $this->call([...]).
+fn run(): void throws Exception {
+    userSeeder.run()
+    postSeeder.run()
+    roleSeeder.run()
 }

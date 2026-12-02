@@ -1,17 +1,11 @@
 import "http"
 import "savy/http/response"
+import "savy/http/resource"
 import "@/app/models/post" as "Post"
-import "@/app/http/resources/postResource"
+import "@/app/http/resources/postResource" as "PostResource"
 
 // index lists the posts with their authors: two queries.
 fn index(req: http.HttpRequest): http.HttpResponse throws Exception {
-    let posts: Post[] = Post.query().latest().get()
-    let authors = Post.author(posts)
-
-    let out: postResource.PostResource[] = []
-    foreach (posts as p) {
-        out.push(postResource.PostResource { id: p.id, title: p.title, author: authors.of(p.userId) })
-    }
-
-    return response.ok(out)
+    let posts: Post[] = Post.query().with(["author"]).latest().get()
+    return response.ok(resource.collection(posts, PostResource.make))
 }

@@ -9,13 +9,26 @@ struct Post {
     title: string
     body: string
     createdAt: string
+    author: User? `db:"-"`
 }
 
 fn query(): builder.Query<Post> {
-    return DB.table("posts", Post {})
+    return DB.table("posts", Post {}).relations(relations)
 }
 
-// A post belongs to its author, by user_id: author(posts).of(post.userId).
-fn author(posts: Post[]): relation.One<User> throws Exception {
-    return relation.belongsTo(posts, User.query(), "user_id")
+fn relations(posts: Post[], name: string): Post[] throws Exception {
+    switch (name) {
+        case "author": {
+            // A post belongs to its author, by user_id.
+            let authors = relation.belongsTo(posts, User.query(), "user_id")
+            for (let i: int = 0; i < posts.len(); i++) {
+                posts[i].author = authors.of(posts[i].userId)
+            }
+        }
+        default: {
+            throw relation.undefined(name, "Post")
+        }
+    }
+
+    return posts
 }

@@ -1,17 +1,25 @@
+import "savy/http/resource"
 import "@/app/models/user" as "User"
-import "@/app/models/post" as "Post"
 import "@/app/models/role" as "Role"
+import "@/app/http/resources/postResource" as "PostResource"
 
-// A user as the API shows it, with their posts and roles.
+// A user as the API shows it, with their posts, each shaped by PostResource,
+// and their roles.
 struct UserResource {
     id: long
     name: string
     email: string
-    posts: Post[]
+    posts: PostResource[]
     roles: Role[]
 }
 
 // make shapes one user, as Laravel's UserResource::make($user).
 fn make(u: User): UserResource {
-    return UserResource { id: u.id, name: u.name, email: u.email, posts: u.posts, roles: u.roles }
+    return UserResource {
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        posts: resource.collection(u.posts, PostResource.make),
+        roles: u.roles
+    }
 }

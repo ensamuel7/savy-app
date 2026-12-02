@@ -1,0 +1,14 @@
+import "fmt"
+import "json"
+import "@/app/models/user" as "User"
+
+// handle welcomes a new user. A real app would send mail here; this one says
+// what it would send. Throwing fails the attempt, and the worker tries again.
+fn handle(data: json.Value): void {
+    let found: User? = User.find(data["userId"].asLong())
+    if (found == null) {
+        throw Exception("No user " + data["userId"].asLong())
+    }
+
+    fmt.println("    Welcome, " + found.name + " <" + found.email + ">")
+}

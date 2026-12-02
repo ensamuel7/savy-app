@@ -1,0 +1,7 @@
+import "savy/queue/queue"
+import "@/app/jobs/sendWelcomeEmail"
+
+// register names the app's jobs, so queue.dispatch can queue them by name.
+fn register(): void {
+    queue.register("send-welcome-email", sendWelcomeEmail.handle)
+}

@@ -1,0 +1,11 @@
+import "fmt"
+import "savy/scheduling/schedule"
+
+// register says what runs when, for schedule:run and schedule:work.
+fn register(): void {
+    schedule.call(fn(): void {
+        fmt.println("    Still here.")
+    }).everyMinute().name("heartbeat")
+
+    schedule.job("send-welcome-email", { userId: 1 }).dailyAt("09:00")
+}

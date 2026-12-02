@@ -3,6 +3,7 @@ import "str"
 import "savy/http/response"
 import "savy/database/relation"
 import "savy/validation/validator"
+import "savy/queue/queue"
 import "@/app/http/requests/storeUser"
 import "@/app/http/resources/userResource"
 import "@/app/models/user" as "User"
@@ -49,6 +50,10 @@ struct UserController {
         }
 
         let created: User? = User.query().create({ name: input.data.name, email: input.data.email })
+        if (created != null) {
+            queue.dispatch("send-welcome-email", { userId: created.id })
+        }
+
         return response.created(created)
     }
 }

@@ -1,0 +1,17 @@
+import "savy/mail/mail"
+import "savy/notifications/notify"
+import "@/app/models/user" as "User"
+
+// make is the notification a new user gets: an email, and a row for the
+// notifications they see in the app.
+fn make(u: User): notify.Notification {
+    return notify.notification("Welcome")
+        .via(["mail", "database"])
+        .mail(
+            mail.to(u.email)
+                .subject("Welcome to Savy")
+                .text("Hello " + u.name + ", welcome aboard.")
+                .html("<p>Hello <b>" + u.name + "</b>, welcome aboard.</p>")
+        )
+        .with({ name: u.name })
+}

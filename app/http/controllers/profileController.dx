@@ -1,5 +1,6 @@
 import "http"
 import "savy/http/response"
+import "savy/notifications/notify"
 import "@/app/models/user" as "User"
 
 fn show(req: http.HttpRequest, me: User): http.HttpResponse {
@@ -8,4 +9,9 @@ fn show(req: http.HttpRequest, me: User): http.HttpResponse {
 
 fn settings(req: http.HttpRequest, me: User): http.HttpResponse {
     return response.ok({ userId: me.id, theme: "dark" })
+}
+
+// notifications is the signed-in user's unread notifications.
+fn notifications(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
+    return response.ok(notify.unread(me.id))
 }

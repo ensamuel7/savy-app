@@ -22,4 +22,5 @@ fn register(): void {
     me.get("/me", ProfileController.show)
     me.get("/settings", ProfileController.settings)
     me.get("/tokens", AuthController.tokens)
+    me.get("/notifications", ProfileController.notifications)
 }

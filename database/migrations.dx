@@ -6,6 +6,7 @@ import "@/database/migrations/2026_12_02_000001_create_posts_table" as "createPo
 import "@/database/migrations/2026_12_02_000002_create_roles_tables" as "createRolesTables"
 import "@/database/migrations/2026_12_02_000003_create_personal_access_tokens_table" as "createPersonalAccessTokensTable"
 import "@/database/migrations/2026_12_02_000004_add_password_to_users_table" as "addPasswordToUsersTable"
+import "@/database/migrations/2026_12_02_000005_create_notifications_table" as "createNotificationsTable"
 
 // register lists the migrations, oldest first. A new migration file is added
 // here under its file's name.
@@ -24,5 +25,10 @@ fn register(): void {
         "2026_12_02_000004_add_password_to_users_table",
         addPasswordToUsersTable.up,
         addPasswordToUsersTable.down
+    )
+    migration.add(
+        "2026_12_02_000005_create_notifications_table",
+        createNotificationsTable.up,
+        createNotificationsTable.down
     )
 }

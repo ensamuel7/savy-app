@@ -1,6 +1,7 @@
 import "savy/routing/route"
 import "@/app/http/controllers/userController"
 import "@/app/http/controllers/profileController"
+import "@/app/http/controllers/postController"
 import "@/app/http/middleware/auth"
 import "@/app/guards/token"
 
@@ -11,6 +12,7 @@ fn register(): void {
         route.get("/users", users.index)
         route.get("/users/:id", users.show)
         route.post("/users", users.store)
+        route.get("/posts", postController.index)
     })
 
     let me = route.guard(token.user).prefix("/account")

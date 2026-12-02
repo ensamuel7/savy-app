@@ -1,0 +1,18 @@
+import "savy/database/schema"
+
+fn up(): void {
+    schema.create("roles", fn(table: &schema.Blueprint): void {
+        table.id()
+        table.string("name").unique()
+    })
+
+    schema.create("role_user", fn(table: &schema.Blueprint): void {
+        table.foreignId("user_id").constrained().cascadeOnDelete()
+        table.foreignId("role_id").constrained().cascadeOnDelete()
+    })
+}
+
+fn down(): void {
+    schema.dropIfExists("role_user")
+    schema.dropIfExists("roles")
+}

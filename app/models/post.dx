@@ -1,0 +1,14 @@
+import "savy/database/db" as "DB"
+import "savy/database/query" as "builder"
+
+struct Post {
+    id: long
+    userId: long
+    title: string
+    body: string
+    createdAt: string
+}
+
+fn query(): builder.Query<Post> {
+    return DB.table("posts", Post {})
+}

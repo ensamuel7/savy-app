@@ -1,0 +1,11 @@
+import "savy/database/db" as "DB"
+import "savy/database/query" as "builder"
+
+struct Role {
+    id: long
+    name: string
+}
+
+fn query(): builder.Query<Role> {
+    return DB.table("roles", Role {})
+}

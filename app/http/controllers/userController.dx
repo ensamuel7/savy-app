@@ -1,12 +1,36 @@
 import "http"
-import "json"
 import "str"
 import "savy/http/response"
+import "savy/database/relation"
+import "savy/validation/validator"
+import "@/app/http/requests/storeUser"
+import "@/app/http/resources/userResource"
 import "@/app/models/user" as "User"
+import "@/app/models/post" as "Post"
+import "@/app/models/role" as "Role"
 
 struct UserController {
+    // index lists the users with their posts and roles: three queries
+    // however many users there are.
     fn index(req: http.HttpRequest): http.HttpResponse throws Exception {
-        return response.ok(User.query().orderBy("name").get())
+        let users: User[] = User.query().orderBy("name").get()
+        let posts = relation.hasMany(users, Post.query().latest(), "user_id")
+        let roles = relation.belongsToMany(users, Role.query(), "role_user", "user_id", "role_id")
+
+        let out: userResource.UserResource[] = []
+        foreach (users as u) {
+            out.push(
+                userResource.UserResource {
+                    id: u.id,
+                    name: u.name,
+                    email: u.email,
+                    posts: posts.of(u.id),
+                    roles: roles.of(u.id)
+                }
+            )
+        }
+
+        return response.ok(out)
     }
 
     fn show(req: http.HttpRequest): http.HttpResponse throws Exception {
@@ -19,12 +43,12 @@ struct UserController {
     }
 
     fn store(req: http.HttpRequest): http.HttpResponse throws Exception {
-        let body: json.Value = json.decode(req.body)
-        if (body["name"].asString().isEmpty() || body["email"].asString().isEmpty()) {
-            return response.badRequest("Name and email are required")
+        let input = validator.validate(req, storeUser.StoreUser {})
+        if (input.failed()) {
+            return input.response()
         }
 
-        let created: User? = User.query().create({ name: body["name"].asString(), email: body["email"].asString() })
+        let created: User? = User.query().create({ name: input.data.name, email: input.data.email })
         return response.created(created)
     }
 }

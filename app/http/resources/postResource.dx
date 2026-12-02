@@ -1,0 +1,8 @@
+import "@/app/models/user" as "User"
+
+// A post as the API shows it, with its author.
+struct PostResource {
+    id: long
+    title: string
+    author: User?
+}

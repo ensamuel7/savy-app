@@ -1,0 +1,5 @@
+// What POST /api/users accepts, and the rules it must pass.
+struct StoreUser {
+    name: string `validate:"required|string|max:255"`
+    email: string `validate:"required|email|max:255|unique:users,email"`
+}

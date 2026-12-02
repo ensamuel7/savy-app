@@ -1,0 +1,11 @@
+import "@/app/models/post" as "Post"
+import "@/app/models/role" as "Role"
+
+// A user as the API shows it, with their posts and roles.
+struct UserResource {
+    id: long
+    name: string
+    email: string
+    posts: Post[]
+    roles: Role[]
+}

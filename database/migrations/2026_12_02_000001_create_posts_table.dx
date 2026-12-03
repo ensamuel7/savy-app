@@ -1,6 +1,6 @@
 import "savy/database/schema"
 
-fn up(): void {
+fn up(): void throws Exception {
     schema.create("posts", fn(table: &schema.Blueprint): void {
         table.id()
         table.foreignId("user_id").constrained().cascadeOnDelete()
@@ -10,6 +10,6 @@ fn up(): void {
     })
 }
 
-fn down(): void {
+fn down(): void throws Exception {
     schema.dropIfExists("posts")
 }

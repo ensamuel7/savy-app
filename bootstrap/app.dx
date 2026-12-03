@@ -14,7 +14,7 @@ import "@/app/events"
 import "@/database/migrations"
 import "@/database/seeders/databaseSeeder"
 
-fn create(): app.Application {
+fn create(): app.Application throws Exception {
     let builder: app.Builder = app.configure()
         .withConfig([
             appConfig.load,

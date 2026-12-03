@@ -1,6 +1,6 @@
 import "savy/database/schema"
 
-fn up(): void {
+fn up(): void throws Exception {
     schema.create("jobs", fn(table: &schema.Blueprint): void {
         table.id()
         table.string("queue").index()
@@ -21,7 +21,7 @@ fn up(): void {
     })
 }
 
-fn down(): void {
+fn down(): void throws Exception {
     schema.dropIfExists("failed_jobs")
     schema.dropIfExists("jobs")
 }

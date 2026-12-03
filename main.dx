@@ -1,5 +1,12 @@
+import "fmt"
+import "os"
 import "@/bootstrap/app"
 
 fn main(): void {
-    app.create().run()
+    try {
+        app.create().run()
+    } catch (e: Exception) {
+        fmt.println(e.message)
+        os.exit(1)
+    }
 }

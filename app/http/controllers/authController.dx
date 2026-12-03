@@ -39,7 +39,7 @@ fn login(req: http.HttpRequest): http.HttpResponse throws Exception {
 
 // logout revokes the token the request was made with.
 fn logout(req: http.HttpRequest): http.HttpResponse throws Exception {
-    let t: warden.Token? = warden.token(req)
+    let t: warden.Token? = warden.getToken(req)
     if (t != null) {
         warden.revoke(t.id)
     }

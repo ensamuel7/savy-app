@@ -5,7 +5,7 @@ import "@/app/models/user" as "User"
 // make is the notification a new user gets: an email, and a row for the
 // notifications they see in the app.
 fn make(u: User): notify.Notification {
-    return notify.notification("Welcome")
+    return notify.newNotification("Welcome")
         .via(["mail", "database"])
         .mail(
             mail.to(u.email)

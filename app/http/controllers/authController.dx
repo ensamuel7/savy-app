@@ -49,5 +49,5 @@ fn logout(req: http.HttpRequest): http.HttpResponse throws Exception {
 
 // tokens lists the signed-in user's tokens, as a settings page shows them.
 fn tokens(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
-    return response.ok(warden.tokens(me.id))
+    return response.ok(warden.getTokens(me.id))
 }

@@ -22,7 +22,7 @@ fn login(req: http.HttpRequest): http.HttpResponse throws Exception {
         return input.response()
     }
 
-    let found: Credentials? = DB.table("users", Credentials {}).where("email", "=", input.data.email).first()
+    let found: Credentials? = DB.model(Credentials {}, "users").where("email", "=", input.data.email).first()
     if (found == null || !hash.check(input.data.password, found.password)) {
         return response.send(
             422,

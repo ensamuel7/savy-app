@@ -13,7 +13,7 @@ struct Post {
 }
 
 fn query(): builder.Query<Post> {
-    return DB.table("posts", Post {}).relations(relations)
+    return DB.model(Post {}).relations(relations)
 }
 
 // relations defines a post's relationships: its author is the user its

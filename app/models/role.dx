@@ -7,5 +7,5 @@ struct Role {
 }
 
 fn query(): builder.Query<Role> {
-    return DB.table("roles", Role {})
+    return DB.model(Role {})
 }

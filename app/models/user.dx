@@ -18,7 +18,7 @@ struct User {
 }
 
 fn query(): builder.Query<User> {
-    return DB.table("users", User {}).relations(relations)
+    return DB.model(User {}).relations(relations)
 }
 
 fn find(id: long): User? throws Exception {

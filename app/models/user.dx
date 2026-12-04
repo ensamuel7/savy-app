@@ -21,10 +21,6 @@ fn query(): builder.Query<User> {
     return DB.model(User {}).relations(relations)
 }
 
-fn find(id: long): User? throws Exception {
-    return query().find(id)
-}
-
 // relations defines a user's relationships, as Laravel's relationship
 // methods: with(["posts", "roles"]) loads them, one query each.
 fn relations(r: builder.Relations<User>): void throws Exception {

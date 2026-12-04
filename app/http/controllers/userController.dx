@@ -16,7 +16,7 @@ fn index(req: http.HttpRequest): http.HttpResponse throws Exception {
 }
 
 fn show(req: http.HttpRequest): http.HttpResponse throws Exception {
-    let found: User? = User.find(str.toLong(req.params.get("id")))
+    let found: User? = User.query().find(str.toLong(req.params.get("id")))
     if (found == null) {
         return response.notFound()
     }

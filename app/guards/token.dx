@@ -10,5 +10,5 @@ fn user(req: http.HttpRequest): User? throws Exception {
         return null
     }
 
-    return User.find(t.userId)
+    return User.query().find(t.userId)
 }

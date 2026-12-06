@@ -19,15 +19,9 @@ struct Credentials {
 fn login(req: http.HttpRequest): http.HttpResponse throws Exception {
     let input = validator.validate(req, login.Login {})
 
-    let found: Credentials? = DB.model(Credentials {}, "users").where("email", "=", input.email).first()
+    let found: Credentials? = DB.model(Credentials {}, "users").where("email", input.email).first()
     if (found == null || !hash.check(input.password, found.password)) {
-        return response.send(
-            422,
-            {
-                message: "These credentials do not match our records.",
-                errors: { email: ["These credentials do not match our records."] }
-            }
-        )
+        validator.reject("email", "These credentials do not match our records.")
     }
 
     let issued: warden.NewToken = warden.createToken(found.id, input.deviceName)

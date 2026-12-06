@@ -1,0 +1,9 @@
+import "savy/auth/permission"
+
+fn up(): void throws Exception {
+    permission.define(["*", "users.view", "users.create", "posts.view"])
+}
+
+fn down(): void throws Exception {
+    permission.permissions().whereIn("name", ["*", "users.view", "users.create", "posts.view"]).delete()
+}

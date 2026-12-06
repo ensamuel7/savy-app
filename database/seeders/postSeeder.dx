@@ -1,11 +1,11 @@
 import "@/app/models/post" as "Post"
 
 fn run(): void throws Exception {
-    Post.query().create({
-        user_id: 1,
+    Post.create({
+        userId: 1,
         title: "Notes on the Analytical Engine",
         body: "It might act upon other things besides number."
     })
-    Post.query().create({ user_id: 1, title: "Note G", body: "A method for Bernoulli numbers." })
-    Post.query().create({ user_id: 2, title: "The first bug", body: "A moth, in relay 70." })
+    Post.create({ userId: 1, title: "Note G", body: "A method for Bernoulli numbers." })
+    Post.create({ userId: 2, title: "The first bug", body: "A moth, in relay 70." })
 }

@@ -1,5 +1,5 @@
 import "http"
-import "str"
+import "savy/http/request"
 import "savy/http/response"
 import "savy/http/resource"
 import "savy/validation/validator"
@@ -8,32 +8,22 @@ import "@/app/http/requests/storeUser"
 import "@/app/http/resources/userResource" as "UserResource"
 import "@/app/models/user" as "User"
 
-// index lists a page of users with their posts and roles: the count, the
-// page, and one query per relationship, however many users there are.
-fn index(req: http.HttpRequest): http.HttpResponse throws Exception {
-    let users = User.query().with(["posts", "roles"]).orderBy("name").paginate(req, 15)
+fn index(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
+    let users = User.with(["posts", "roles"]).orderBy("name").paginate(req, 15)
     return response.ok(resource.paginated(users, UserResource.make))
 }
 
-fn show(req: http.HttpRequest): http.HttpResponse throws Exception {
-    let found: User? = User.query().find(str.toLong(req.params.get("id")))
-    if (found == null) {
-        return response.notFound()
-    }
-
-    return response.ok(found)
+fn show(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
+    return response.ok(User.findOrFail(request.id(req, "id")))
 }
 
-fn store(req: http.HttpRequest): http.HttpResponse throws Exception {
+fn store(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
     let input = validator.validate(req, storeUser.StoreUser {})
     if (input.failed()) {
         return input.response()
     }
 
-    let created: User? = User.query().create({ name: input.data.name, email: input.data.email })
-    if (created != null) {
-        event.dispatch("user.registered", { userId: created.id })
-    }
-
+    let created: User = User.create({ name: input.data.name, email: input.data.email })
+    event.dispatch("user.registered", { userId: created.id })
     return response.created(created)
 }

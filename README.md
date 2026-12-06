@@ -14,8 +14,12 @@ dex build main.dx
 
 ```sh
 curl localhost:8000/api/users                                  # 401
-curl -H "Authorization: Bearer secret" localhost:8000/api/users  # 200
+curl -X POST localhost:8000/api/login -H "Content-Type: application/json" \
+  -d '{"email":"ada@example.com","password":"password","deviceName":"cli"}'   # {"token":"1|..."}
+curl -H "Authorization: Bearer 1|..." localhost:8000/api/users   # 200
 ```
+
+Ada is an admin and may do anything. Grace is a reader: she can list users but creating one is answered 403.
 
 ## Layout
 
@@ -27,6 +31,7 @@ config/                  settings, read from .env with defaults
 routes/api.dx            the routes
 app/http/controllers/    handlers
 app/http/middleware/     code that runs before a group's handlers
+app/http/gate.dx         who may do what, for routes marked .can()
 app/guards/token.dx      the user a bearer token belongs to
 app/models/user.dx       the users table
 database/migrations/     one file per schema change; migrations.dx lists them

@@ -1,12 +1,10 @@
 import "savy/database/db" as "DB"
 import "savy/database/query" as "builder"
+import "savy/auth/permission"
 import "savy/database/relation"
 import "@/app/models/post" as "Post"
-import "@/app/models/role" as "Role"
 
-// The columns read back are the fields, so api_token, which no field names,
-// never leaves the database in a response. A field tagged db:"-" is a
-// relationship, filled when with() names it.
+// Only the fields are read back, so api_token and password never leave the database in a response.
 struct User {
     id: long
     name: string
@@ -14,16 +12,16 @@ struct User {
     isAdmin: bool
     createdAt: string
     posts: Post[] `db:"-"`
-    roles: Role[] `db:"-"`
+    roles: permission.Role[] `db:"-"`
 }
 
 fn query(): builder.Query<User> {
     return DB.model(User {}).relations(relations)
 }
 
-// relations defines a user's relationships, as Laravel's relationship
-// methods: with(["posts", "roles"]) loads them, one query each.
+forward query()
+
 fn relations(r: builder.Relations<User>): void throws Exception {
-    relation.hasMany(r, "posts", Post.query().latest())
-    relation.belongsToMany(r, "roles", Role.query())
+    relation.hasMany(r, "posts", Post.latest())
+    relation.belongsToMany(r, "roles", permission.roles())
 }

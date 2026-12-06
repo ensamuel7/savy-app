@@ -2,16 +2,6 @@ import "savy/hashing/hash"
 import "@/app/models/user" as "User"
 
 fn run(): void throws Exception {
-    User.query().create({
-        name: "Ada Lovelace",
-        email: "ada@example.com",
-        password: hash.make("password"),
-        is_admin: true
-    })
-    User.query().create({
-        name: "Grace Hopper",
-        email: "grace@example.com",
-        password: hash.make("password"),
-        is_admin: false
-    })
+    User.create({ name: "Ada Lovelace", email: "ada@example.com", password: hash.make("password"), isAdmin: true })
+    User.create({ name: "Grace Hopper", email: "grace@example.com", password: hash.make("password"), isAdmin: false })
 }

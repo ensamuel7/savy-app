@@ -1,0 +1,7 @@
+import "http"
+import "savy/auth/permission"
+import "@/app/models/user" as "User"
+
+fn check(req: http.HttpRequest, me: User, ability: string): void throws Exception {
+    permission.authorize(me.id, ability)
+}

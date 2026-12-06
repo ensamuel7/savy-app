@@ -1,8 +1,8 @@
-import "savy/database/db" as "DB"
-import "@/app/models/role" as "Role"
+import "savy/auth/permission"
 
 fn run(): void throws Exception {
-    Role.query().insert({ name: "admin" })
-    Role.query().insert({ name: "author" })
-    DB.statement("INSERT INTO role_user (user_id, role_id) VALUES (1, 1), (1, 2), (2, 2)")
+    let admin: permission.Role = permission.createRole("admin", ["*"])
+    let reader: permission.Role = permission.createRole("reader", ["users.view", "posts.view"])
+    permission.assignRole(1, admin.id)
+    permission.assignRole(2, reader.id)
 }

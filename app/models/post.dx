@@ -16,8 +16,8 @@ fn query(): builder.Query<Post> {
     return DB.model(Post {}).relations(relations)
 }
 
-// relations defines a post's relationships: its author is the user its
-// user_id names.
+forward query()
+
 fn relations(r: builder.Relations<Post>): void throws Exception {
     relation.belongsTo(r, "author", User.query(), "user_id")
 }

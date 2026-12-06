@@ -6,7 +6,7 @@ import "@/app/notifications/welcome"
 // handle welcomes a new user with the Welcome notification. Throwing fails
 // the attempt, and the worker tries again.
 fn handle(data: json.Value): void throws Exception {
-    let found: User? = User.query().find(data["userId"].asLong())
+    let found: User? = User.find(data["userId"].asLong())
     if (found == null) {
         throw Exception("No user " + data["userId"].asLong())
     }

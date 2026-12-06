@@ -1,6 +1,6 @@
 import "savy/http/resource"
 import "@/app/models/user" as "User"
-import "@/app/models/role" as "Role"
+import "savy/auth/permission"
 import "@/app/http/resources/postResource" as "PostResource"
 
 // A user as the API shows it, with their posts, each shaped by PostResource,
@@ -10,7 +10,7 @@ struct UserResource {
     name: string
     email: string
     posts: PostResource[]
-    roles: Role[]
+    roles: permission.Role[]
 }
 
 // make shapes one user, as Laravel's UserResource::make($user).

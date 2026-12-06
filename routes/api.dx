@@ -4,19 +4,22 @@ import "@/app/http/controllers/userController" as "UserController"
 import "@/app/http/controllers/profileController" as "ProfileController"
 import "@/app/http/controllers/postController" as "PostController"
 import "@/app/http/controllers/authController" as "AuthController"
-import "@/app/http/middleware/auth"
+import "@/app/http/gate" as "Gate"
 import "@/app/guards/token"
 
 fn register(): void {
     route.post("/api/login", AuthController.login)
     route.post("/api/logout", AuthController.logout)
 
-    route.group("/api", [rateLimiter.throttle(60, 60), auth.check], fn(): void {
-        route.get("/users", UserController.index)
-        route.get("/users/:id", UserController.show)
-        route.post("/users", UserController.store)
-        route.get("/posts", PostController.index)
-    })
+    let api = route.guard(token.user)
+        .prefix("/api")
+        .middleware([rateLimiter.throttle(60, 60)])
+        .authorizeWith(Gate.check)
+
+    api.get("/users", UserController.index).can("users.view")
+    api.get("/users/:id", UserController.show).can("users.view")
+    api.post("/users", UserController.store).can("users.create")
+    api.get("/posts", PostController.index).can("posts.view")
 
     let me = route.guard(token.user).prefix("/account")
     me.get("/me", ProfileController.show)

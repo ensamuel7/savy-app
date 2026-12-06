@@ -4,7 +4,7 @@ import "@/app/http/controllers/userController" as "UserController"
 import "@/app/http/controllers/profileController" as "ProfileController"
 import "@/app/http/controllers/postController" as "PostController"
 import "@/app/http/controllers/authController" as "AuthController"
-import "@/app/http/gate" as "Gate"
+import "@/app/gates/permissions"
 import "@/app/guards/token"
 
 fn register(): void {
@@ -14,7 +14,7 @@ fn register(): void {
     let api = route.guard(token.user)
         .prefix("/api")
         .middleware([rateLimiter.throttle(60, 60)])
-        .authorizeWith(Gate.check)
+        .authorizeWith(permissions.check)
 
     api.get("/users", UserController.index).can("users.view")
     api.get("/users/:id", UserController.show).can("users.view")

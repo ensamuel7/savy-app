@@ -31,7 +31,7 @@ config/                  settings, read from .env with defaults
 routes/api.dx            the routes
 app/http/controllers/    handlers
 app/http/middleware/     code that runs before a group's handlers
-app/http/gate.dx         who may do what, for routes marked .can()
+app/gates/permissions.dx  who may do what, for routes marked .can()
 app/guards/token.dx      the user a bearer token belongs to
 app/models/user.dx       the users table
 database/migrations/     one file per schema change; migrations.dx lists them

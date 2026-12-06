@@ -10,4 +10,6 @@ fn load(): void {
     config.set("app.max_body", env.get("APP_MAX_BODY", "0"))
     // The key Crypt encrypts with: 64 hex digits, from key:generate.
     config.set("app.key", env.get("APP_KEY"))
+    // Responses over this many bytes go gzipped; 0 sends them as they are.
+    config.set("app.compress_min", env.get("APP_COMPRESS_MIN", "1400"))
 }

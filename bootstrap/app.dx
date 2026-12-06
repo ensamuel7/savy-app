@@ -1,4 +1,5 @@
 import "savy/foundation/app"
+import "@/app/http/middleware/serverTiming"
 import "@/config/app" as "appConfig"
 import "@/config/database"
 import "@/config/queue" as "queueConfig"
@@ -24,6 +25,7 @@ fn create(): app.Application throws Exception {
             broadcastingConfig.load,
             mailConfig.load
         ])
+        .withMiddleware([serverTiming.handle])
         .withRouting([api.register])
         .withMigrations([migrations.register])
         .withSeeders([databaseSeeder.run])

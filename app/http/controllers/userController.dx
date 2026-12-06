@@ -19,11 +19,8 @@ fn show(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
 
 fn store(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
     let input = validator.validate(req, storeUser.StoreUser {})
-    if (input.failed()) {
-        return input.response()
-    }
 
-    let created: User = User.create({ name: input.data.name, email: input.data.email })
+    let created: User = User.create({ name: input.name, email: input.email })
     event.dispatch("user.registered", { userId: created.id })
     return response.created(created)
 }

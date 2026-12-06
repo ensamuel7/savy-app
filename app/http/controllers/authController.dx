@@ -18,12 +18,9 @@ struct Credentials {
 // authentication does: POST /api/login { email, password, deviceName }.
 fn login(req: http.HttpRequest): http.HttpResponse throws Exception {
     let input = validator.validate(req, login.Login {})
-    if (input.failed()) {
-        return input.response()
-    }
 
-    let found: Credentials? = DB.model(Credentials {}, "users").where("email", "=", input.data.email).first()
-    if (found == null || !hash.check(input.data.password, found.password)) {
+    let found: Credentials? = DB.model(Credentials {}, "users").where("email", "=", input.email).first()
+    if (found == null || !hash.check(input.password, found.password)) {
         return response.send(
             422,
             {
@@ -33,7 +30,7 @@ fn login(req: http.HttpRequest): http.HttpResponse throws Exception {
         )
     }
 
-    let issued: warden.NewToken = warden.createToken(found.id, input.data.deviceName)
+    let issued: warden.NewToken = warden.createToken(found.id, input.deviceName)
     return response.created({ token: issued.plainText })
 }
 

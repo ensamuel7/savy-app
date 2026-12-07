@@ -1,4 +1,5 @@
 build/
 .env
 database/*.sqlite
+database/*.sqlite-*
 storage/app/

@@ -5,5 +5,7 @@ fn up(): void throws Exception {
 }
 
 fn down(): void throws Exception {
-    permission.permissions().whereIn("name", ["*", "users.view", "users.create", "posts.view"]).delete()
+    permission.permissions()
+        .whereIn("name", ["*", "users.view", "users.create", "posts.view"])
+        .delete()
 }

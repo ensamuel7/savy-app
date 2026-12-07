@@ -9,7 +9,9 @@ import "@/app/http/resources/userResource" as "UserResource"
 import "@/app/models/user" as "User"
 
 fn index(req: http.HttpRequest, me: User): http.HttpResponse throws Exception {
-    let users = User.with(["posts", "roles"]).orderBy("name").paginate(req, 15)
+    let users = User.with(["posts", "roles"])
+        .orderBy("name")
+        .paginate(req, 15)
     return response.ok(resource.paginated(users, UserResource.make))
 }
 

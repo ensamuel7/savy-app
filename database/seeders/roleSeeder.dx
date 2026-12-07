@@ -1,8 +1,11 @@
 import "savy/auth/permission"
+import "@/app/models/user" as "User"
 
 fn run(): void throws Exception {
     let admin: permission.Role = permission.createRole("admin", ["*"])
     let reader: permission.Role = permission.createRole("reader", ["users.view", "posts.view"])
-    permission.assignRole(1, admin.id)
-    permission.assignRole(2, reader.id)
+    let ada: User = User.where("email", "ada@example.com").firstOrFail()
+    let grace: User = User.where("email", "grace@example.com").firstOrFail()
+    permission.assignRole(ada.id, admin.id)
+    permission.assignRole(grace.id, reader.id)
 }

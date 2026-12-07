@@ -6,8 +6,8 @@ fn load(): void {
     config.set("app.env", env.get("APP_ENV", "production"))
     config.set("app.debug", env.get("APP_DEBUG", "false"))
     config.set("app.port", env.get("APP_PORT", "8000"))
-    // The largest request body in bytes, uploads included; 0 keeps the server's 8 MB.
-    config.set("app.max_body", env.get("APP_MAX_BODY", "0"))
+    // The largest request body in megabytes, uploads included; 0 keeps the server's 8 MB.
+    config.set("app.max_body_mb", env.get("APP_MAX_BODY_MB", "0"))
     // The key Crypt encrypts with: 64 hex digits, from key:generate.
     config.set("app.key", env.get("APP_KEY"))
     // Responses over this many bytes go gzipped; 0 sends them as they are.

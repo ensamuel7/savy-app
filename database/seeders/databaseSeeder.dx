@@ -2,8 +2,7 @@ import "@/database/seeders/userSeeder"
 import "@/database/seeders/postSeeder"
 import "@/database/seeders/roleSeeder"
 
-// run seeds the database by calling the smaller seeders in order, as
-// Laravel's DatabaseSeeder calls $this->call([...]).
+// run seeds the database by calling the smaller seeders in order.
 fn run(): void throws Exception {
     userSeeder.run()
     postSeeder.run()

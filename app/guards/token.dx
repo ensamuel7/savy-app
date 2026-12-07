@@ -3,7 +3,7 @@ import "savy/auth/warden"
 import "@/app/models/user" as "User"
 
 // user is the user whose Warden token the request carries as a bearer
-// token, or null, as Laravel's sanctum guard answers.
+// token, or null.
 fn user(req: http.HttpRequest): User? throws Exception {
     let t: warden.Token? = warden.getToken(req)
     if (t == null) {

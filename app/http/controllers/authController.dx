@@ -14,8 +14,8 @@ struct Credentials {
     password: string
 }
 
-// login trades an email and password for a token, as Sanctum's mobile
-// authentication does: POST /api/login { email, password, deviceName }.
+// login trades an email and password for a token, one per device:
+// POST /api/login { email, password, deviceName }.
 fn login(req: http.HttpRequest): http.HttpResponse throws Exception {
     let input = validator.validate(req, login.Login {})
 

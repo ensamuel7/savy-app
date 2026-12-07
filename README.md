@@ -1,8 +1,8 @@
 # savy-app
 
-The skeleton of a [Savy](https://github.com/ensamuel7/savy) application: what `laravel/laravel` is to Laravel. Copy it to start an app.
+The skeleton of a [Savy](https://github.com/ensamuel7/savy) application: the folders, config and first models an app starts from. Copy it to start an app.
 
-Savy is the first web framework built on [Dex](https://github.com/ensamuel7/dex). It uses most of Dex's standard library to give the structure and developer experience of Laravel, with Dex's syntax sugar on top. For a full application built on it, see [BridgeBoard](https://github.com/ensamuel7/bridgeboard).
+Savy is the first web framework built on [Dex](https://github.com/ensamuel7/dex). It is a full-stack web framework: routes, controllers, models, migrations, queues, events, notifications and broadcasting, built on most of Dex's standard library, with Dex's syntax sugar on top. For a full application built on it, see [BridgeBoard](https://github.com/ensamuel7/bridgeboard).
 
 ```sh
 cp .env.example .env

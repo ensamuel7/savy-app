@@ -13,7 +13,7 @@ struct UserResource {
     roles: permission.Role[]
 }
 
-// make shapes one user, as Laravel's UserResource::make($user).
+// make shapes one user for a JSON response.
 fn make(u: User): UserResource {
     return UserResource {
         id: u.id,

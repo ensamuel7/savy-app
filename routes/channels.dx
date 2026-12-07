@@ -4,7 +4,7 @@ import "savy/broadcasting/broadcast"
 import "@/app/guards/token"
 import "@/app/models/user" as "User"
 
-// Who may join which channels, as Laravel's routes/channels.php. A channel
+// Who may join which channels. A channel
 // named private-* or presence-* is joined only when its authorizer here says
 // so; any other is public.
 fn register(): void {

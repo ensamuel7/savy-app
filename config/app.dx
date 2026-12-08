@@ -5,7 +5,8 @@ fn load(): void {
     config.set("app.name", env.get("APP_NAME", "Savy"))
     config.set("app.env", env.get("APP_ENV", "production"))
     config.set("app.debug", env.get("APP_DEBUG", "false"))
-    config.set("app.port", env.get("APP_PORT", "8000"))
+    // PORT is what hosts such as DexRail set.
+    config.set("app.port", env.get("APP_PORT", env.get("PORT", "8000")))
     // The largest request body in megabytes, uploads included; 0 keeps the server's 8 MB.
     config.set("app.max_body_mb", env.get("APP_MAX_BODY_MB", "0"))
     // The key Crypt encrypts with: 64 hex digits, from key:generate.

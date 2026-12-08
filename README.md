@@ -14,16 +14,25 @@ dex build main.dx
 ./build/main              # serve on APP_PORT (8000)
 ```
 
+Then, in another terminal:
+
 ```sh
-curl localhost:8000/api/users                                  # 401
-curl -X POST localhost:8000/api/login -H "Content-Type: application/json" \
-  -d '{"email":"ada@example.com","password":"password","deviceName":"cli"}'   # {"token":"1|..."}
-curl -H "Authorization: Bearer 1|..." localhost:8000/api/users   # 200
+# Without a token, the API refuses: 401
+curl -i localhost:8000/api/users
+
+# Sign in as Ada and keep the token
+TOKEN=$(curl -s -X POST localhost:8000/api/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"ada@example.com","password":"password","deviceName":"cli"}' \
+  | sed 's/.*"token":"\([^"]*\)".*/\1/')
+
+# With the token: 200 and the users
+curl -H "Authorization: Bearer $TOKEN" localhost:8000/api/users
 ```
 
 Ada is an admin and may do anything. Grace is a reader: she can list users but creating one is answered 403.
 
-`CLAUDE.md` tells an AI agent how to build on this starter: Dex, Savy, the conventions, and how to check its work.
+`AGENTS.md` tells an AI agent how to build on this starter (`CLAUDE.md` points Claude Code to it): Dex, Savy, the conventions, and how to check its work.
 
 ## Layout
 

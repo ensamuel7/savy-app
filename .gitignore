@@ -3,3 +3,4 @@ build/
 database/*.sqlite
 database/*.sqlite-*
 storage/app/
+.reference/

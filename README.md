@@ -23,6 +23,8 @@ curl -H "Authorization: Bearer 1|..." localhost:8000/api/users   # 200
 
 Ada is an admin and may do anything. Grace is a reader: she can list users but creating one is answered 403.
 
+`CLAUDE.md` tells an AI agent how to build on this starter: Dex, Savy, the conventions, and how to check its work.
+
 ## Layout
 
 ```

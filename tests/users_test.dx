@@ -1,0 +1,33 @@
+import "fmt"
+import "savy/testing/http" as "test"
+import "@/tests/support"
+
+fn main(): void {
+    try {
+        support.boot("users")
+        run()
+    } catch (e: Exception) {
+        fmt.println("failed: " + e.message)
+        assert(false)
+    }
+}
+
+private fn run(): void throws Exception {
+    test.get("/api/users").assertStatus(401)
+
+    let ada: string = support.signIn("ada@example.com")
+    let grace: string = support.signIn("grace@example.com")
+
+    let listed = test.get("/api/users", token: ada)
+    listed.assertStatus(200)
+    assert(listed.json()["total"].asInt() == 2)
+
+    test.get("/api/users/999", token: ada).assertStatus(404)
+    test.post("/api/users", { name: "" }, token: ada).assertStatus(422)
+
+    test.get("/api/users", token: grace).assertStatus(200)
+    test.post("/api/users", { name: "Linus", email: "linus@example.com" }, token: grace).assertStatus(403)
+
+    let made = test.post("/api/users", { name: "Linus", email: "linus@example.com" }, token: ada)
+    made.assertStatus(201)
+}

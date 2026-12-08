@@ -1,0 +1,33 @@
+import "file"
+import "savy/database/migrator"
+import "savy/encryption/crypt"
+import "savy/support/env"
+import "savy/testing/http" as "test"
+import "@/bootstrap/app"
+import "@/database/seeders/databaseSeeder"
+
+// Each suite gets a fresh SQLite file under build/, so a run never touches the database .env names.
+fn boot(suite: string): void throws Exception {
+    let database: string = "build/test-" + suite + ".sqlite"
+    foreach (["", "-wal", "-shm"] as suffix) {
+        file.remove(database + suffix)
+    }
+
+    env.set("APP_ENV", "testing")
+    env.set("APP_KEY", crypt.generateKey())
+    env.set("DB_CONNECTION", "sqlite")
+    env.set("DB_DATABASE", database)
+    env.set("CACHE_STORE", "array")
+    env.set("QUEUE_CONNECTION", "sync")
+    env.set("BROADCAST_CONNECTION", "null")
+    env.set("MAIL_MAILER", "array")
+    app.create()
+    migrator.migrate()
+    databaseSeeder.run()
+}
+
+fn signIn(email: string): string {
+    let res = test.post("/api/login", { email: email, password: "password", deviceName: "test" })
+    res.assertStatus(201)
+    return res.json()["token"].asString()
+}
